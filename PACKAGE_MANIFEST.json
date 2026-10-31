@@ -1,5 +1,6 @@
 {
   ".env.example": "e6359a64b2f49e17ecc110e584435c238c4c83bd61f4645e804dd6f30015a99b",
+  ".gitattributes": "d09b2d2099a5f8f6f2859b44b9ec416f140bd0c10f7dd59f7015209dfaa6b4c9",
   ".gitignore": "bd8dbc7e8a5461e7c12fdc4f28255883777b7b188201d2cc364cdf5b58356f5a",
   "demo.mp4": "39eb305b35b704d112aa75f1e7b6bfe38bbf928acb3f13a4ffb8b4f3a93c8b48",
   "docs/ARCHITECTURE.md": "6e0bf782117e31c4c3da6f81a96c0d03d758f7a69d9a6b50ddb7abee38c3a961",
@@ -93,7 +94,7 @@
   "tests/ui_busy.cjs": "edda840d1e61c75524d4329ccb1ef00c5b9eadd6d4011a456c5c8d936787713a",
   "tools/audit_revised.py": "98949eb492f7f4fffe09738dab0cb160e0afffbd0b4a891f42a7e0ecc72a6475",
   "tools/build_report.py": "29fb915d53d98fa7656e53b4f67762e91ce8217ec48a4e175bd6832a8f2786f0",
-  "tools/build_submission.py": "e68f71ecfebcdaedd9fb42e4d83db27ad561233c4efc66b339afd5d34bfe93f7",
+  "tools/build_submission.py": "c8b69896de1dc67caab52e173fe3aef83a4609586909f02d2d9b05c2c5b29b0d",
   "tools/prepare_samples.py": "0b7f351fcb499fdc78e80683efdc9360f4cd58ed5ba030e72397eb19e8e2e774",
   "tools/requirements-report.txt": "31da5109e15fdadb12691a412d287690d325beaa8039f8a88cd0f0f4efed23a3"
 }

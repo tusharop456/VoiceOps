@@ -34,7 +34,7 @@ def main():
     for name in ('ARCHITECTURE.md','SPEECH.md','DAMAGE_INCIDENT.md','SUBMISSION_MEASUREMENTS.md','FAILURE_REVIEW.md','frozen_case_triage.csv','REVISED_MEASUREMENTS.md','DEMO_SCRIPT.md','FINAL_RESULTS_REVIEW.md','final_semantic_review.csv','FINAL_AUDIO_COMMANDS.md'):
         p=ROOT/'docs'/name
         if p.exists():entries[p.relative_to(ROOT)]=p
-    for name in ('.gitignore','PROJECT_STATUS.md','NEXT_STEPS.md','submission_checks.json'):
+    for name in ('.gitignore','.gitattributes','PROJECT_STATUS.md','NEXT_STEPS.md','submission_checks.json'):
         entries[Path(name)]=ROOT/name
     entries[Path('tools/requirements-report.txt')]=ROOT/'tools/requirements-report.txt'
     for relative,p in entries.items():
