@@ -1,0 +1,13 @@
+{
+  "turns": 52,
+  "label": "Practice heuristic proxies; not semantic correctness or speech validation.",
+  "decision_match": 0.11538461538461539,
+  "include_proxy": 0.21153846153846154,
+  "exclude_proxy": 1.0,
+  "retrieval_recall": 0.0,
+  "tool_match": null,
+  "completed_units": 52,
+  "total_units": 52,
+  "failures_this_invocation": [],
+  "requests_this_invocation": 54
+}

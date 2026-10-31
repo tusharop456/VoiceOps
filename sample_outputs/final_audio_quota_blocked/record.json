@@ -1,0 +1,23 @@
+{
+  "session_id": "1c1da932-c5a5-416b-8445-fa13a430fb25:d661d67d-24a9-4b87-8223-315939edd83d",
+  "turn_id": "1",
+  "status": "failed",
+  "stage": "agent_started",
+  "input_kind": "audio",
+  "language": "en-IN",
+  "stt_model": "prisma-v3.0",
+  "tts_model": "timbre-v3.0",
+  "tts_voice": "Shivani",
+  "audio_path": null,
+  "record_path": "record.json",
+  "input_audio": {
+    "frames": 42240,
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "seconds": 2.64
+  },
+  "input_sha256": "c9831abffa39f497318164f15685dcfd429ddc0c96e0e2d66f4572904772a5e5",
+  "stt_model_returned": "prisma-v3.0",
+  "error": "Gemini quota/rate limit failure (status 429); no fallback used."
+}

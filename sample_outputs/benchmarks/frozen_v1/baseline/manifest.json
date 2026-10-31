@@ -1,0 +1,18 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "mode": "baseline",
+  "variant": "question",
+  "conversations": false,
+  "dataset_hash": "23a30e9584c2e19dba0d5967752ea4dcdd1b093409927e1811d8128da69250a9",
+  "code_hash": "d7d807410c308e49a21c60b3c317dca1ee5202e9fd285f695d8e4bc7cf028328",
+  "temperature": 0,
+  "reference_date": "2026-10-20",
+  "prompt_hash": "8b22d7e2aa1b2533320c9ff99c5c51d17be44f1900f324fb05705864c4d7acfa",
+  "request_interval_seconds": 8.0,
+  "timeout_seconds": 45.0,
+  "max_api_attempts": 3,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "index_hash": null,
+  "scoring": "heuristic-proxies-v1"
+}

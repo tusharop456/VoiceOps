@@ -1,0 +1,11 @@
+{
+  "report_pages": 4,
+  "report_sha256": "8239b8c92a68afea0bf624c418cababe3cc1b6c30a08cc2b577c6eeb5b994701",
+  "final_metrics_status": "COMPLETE",
+  "offline_tests": 64,
+  "clean_install": "PASS same Windows machine, isolated venv, shared external model cache",
+  "clean_audio_batch": "Three saved final UI audio turns PASS; source speech accuracy and subjective listening not independently validated",
+  "demo": "42.83s decode PASS; visual sampling reviewed, coverage partial; no subjective listening",
+  "public_repo_url": "https://github.com/tusharop456/VoiceOps",
+  "frozen_integrity": true
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "sample": "sample_outputs/PQ0008.json",
+    "source": "outputs/revised-final-20261030/rag/PQ0008.json",
+    "source_sha256": "4c1dc2f8872b0f62f29f9753399f155a78180f24b864113e74aff50f613ae0a6",
+    "transformation": "none"
+  },
+  {
+    "sample": "sample_outputs/PQ0009.json",
+    "source": "outputs/revised-final-20261030/rag/PQ0009.json",
+    "source_sha256": "38ce717b5635408786d982529af9653635c1eda0caabae07ccb641b4a35925d0",
+    "transformation": "none"
+  },
+  {
+    "sample": "sample_outputs/PQ0013.json",
+    "source": "outputs/revised-final-20261030/rag/PQ0013.json",
+    "source_sha256": "c815edfd22c267662f9ce009ca02d15c7bc378912a903ac0df715415bc7af204",
+    "transformation": "none"
+  },
+  {
+    "sample": "sample_outputs/corrupt_audio/record.json",
+    "source": "outputs/revised-final-clean-audio-batch/c99e8c67-49a8-4a06-bd01-2b0a13f54bc7-0001/record.json",
+    "source_sha256": "b8151ecafc524793328bbb09cd1a128600b3e32bf94328e9c0081cbc40ca6764",
+    "transformation": "Only record_path/audio_path made relative; model text, transcript, evidence and WAV unchanged.",
+    "input_kind": "Gnani-generated synthetic customer question; not human microphone validation",
+    "validation_version": "Successful interim clean batch before final structured-output/citation repair; not final-code live speech validation."
+  },
+  {
+    "sample": "sample_outputs/audio/record.json",
+    "source": "outputs/revised-final-clean-audio-batch/c99e8c67-49a8-4a06-bd01-2b0a13f54bc7-0002/record.json",
+    "source_sha256": "68f0aba8fc4b292fd64ee153ba31ff22cfb3b17f14ecea1b4f665a5d7c100538",
+    "transformation": "Only record_path/audio_path made relative; model text, transcript, evidence and WAV unchanged.",
+    "input_kind": "Gnani-generated synthetic customer question; not human microphone validation",
+    "validation_version": "Successful interim clean batch before final structured-output/citation repair; not final-code live speech validation."
+  },
+  {
+    "sample": "sample_outputs/final_audio_quota_blocked/record.json",
+    "source": "outputs/final-clean-audio-batch/1c1da932-c5a5-416b-8445-fa13a430fb25-0002/record.json",
+    "transformation": "Path portability only; actual final-code Gemini quota failure, no fabricated TTS audio."
+  },
+  {
+    "sample": "sample_outputs\\final_human_audio\\b0c185a6-00d8-4e02-907e-94f642802173\\record.json",
+    "source": "outputs\\final-human-demo-ui\\b0c185a6-00d8-4e02-907e-94f642802173\\record.json",
+    "source_sha256": "2916e377a1908c3e65586228a3fd75e1d7f222d3164dadf2a7e1c58bbbb4bf74",
+    "transformation": "Only record_path/audio_path made relative; transcript, reply, evidence and WAV unchanged. Saved final UI audio-input turn; microphone origin user-reported, no independent ASR accuracy measurement."
+  },
+  {
+    "sample": "sample_outputs\\final_human_audio\\cfdcbec9-aa03-4ffb-a82d-122a8bb2c383\\record.json",
+    "source": "outputs\\final-human-demo-ui\\cfdcbec9-aa03-4ffb-a82d-122a8bb2c383\\record.json",
+    "source_sha256": "8de70a7f462f672b5f14477a81112abdcf89b478adb6719429b94fa004c20cd2",
+    "transformation": "Only record_path/audio_path made relative; transcript, reply, evidence and WAV unchanged. Saved final UI audio-input turn; microphone origin user-reported, no independent ASR accuracy measurement."
+  },
+  {
+    "sample": "sample_outputs\\final_human_audio\\fa20a947-4a9f-4588-aba4-aa9032a57331\\record.json",
+    "source": "outputs\\final-human-demo-ui\\fa20a947-4a9f-4588-aba4-aa9032a57331\\record.json",
+    "source_sha256": "c44a17236cab53ae5c1b94e4dde6ed730d57990f4dc3f4a8d6445c40b5a7a47c",
+    "transformation": "Only record_path/audio_path made relative; transcript, reply, evidence and WAV unchanged. Saved final UI audio-input turn; microphone origin user-reported, no independent ASR accuracy measurement."
+  }
+]

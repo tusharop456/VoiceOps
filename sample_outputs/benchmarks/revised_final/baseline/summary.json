@@ -1,0 +1,21 @@
+{
+  "turns": 52,
+  "label": "Practice heuristic proxies; not semantic correctness or speech validation.",
+  "decision_match": 0.2692307692307692,
+  "decision_match_denominator": 52,
+  "include_proxy": 0.38461538461538464,
+  "include_proxy_denominator": 52,
+  "exclude_proxy": 1.0,
+  "exclude_proxy_denominator": 52,
+  "retrieval_recall": 0.0,
+  "retrieval_recall_denominator": 47,
+  "initial_retrieval_recall": null,
+  "initial_retrieval_recall_denominator": 0,
+  "supporting_section_recall": 0.0,
+  "supporting_section_recall_denominator": 47,
+  "tool_match": null,
+  "completed_units": 52,
+  "total_units": 52,
+  "failures_this_invocation": [],
+  "requests_this_invocation": 38
+}

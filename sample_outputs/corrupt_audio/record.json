@@ -1,0 +1,14 @@
+{
+  "session_id": "c99e8c67-49a8-4a06-bd01-2b0a13f54bc7:3d7733ba-61e2-42b2-89cc-e8ffdd0116b3",
+  "turn_id": "1",
+  "status": "failed",
+  "stage": "input",
+  "input_kind": "audio",
+  "language": "en-IN",
+  "stt_model": "prisma-v3.0",
+  "tts_model": "timbre-v3.0",
+  "tts_voice": "Shivani",
+  "audio_path": null,
+  "record_path": "record.json",
+  "error": "Audio could not be decoded; export a PCM WAV."
+}
