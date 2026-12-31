@@ -34,16 +34,26 @@ Read the [semantic review](docs/final_semantic_review.csv) for remaining errors.
 
 ### 1. Public checkout, no service keys
 
-Use Python 3.12 and PowerShell from the repository root. Installation needs package downloads. The speech fixture suite uses generated audio, mocked providers and a loopback UI server.
+Run this read-only example with Python 3.12 from the repository root. It uses only the standard library.
+
+```sh
+python run.py demo
+python run.py demo --order 90000001 --proof 0042
+python -m unittest tests.test_demo -v
+```
+
+The first lookup returns `verified: false`. Wrong proofs and unknown orders give the same result. The second returns the shipped Cloudberry mug. The [fictional records](demo/orders.json) use a [fixture tool](demo/tools/tools.py) and the application's [field filter](src/tool_adapter.py). Use only the public example values. This path runs no retrieval, speech, model, ticket creation or benchmark scoring.
+
+For the remaining checks, use PowerShell. Installation needs package downloads. The speech fixture suite uses generated audio, mocked providers and a loopback UI server.
 
 ```powershell
 py -3.12 -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r requirements-lock.txt
-& $python -m unittest tests.test_speech -v
+& $python -m unittest discover -s tests -v
 ```
 
-You can also inspect the linked summaries without installing anything. The full offline suite uses external order fixtures and Python tools, so a public checkout alone cannot run every test.
+Discovery reports skips for integration cases when the external dataset directory is absent. An incomplete directory can still fail those tests. Review the supplied Python tools before running them. The synthetic example and public checks do not reproduce the historical decision-label scores.
 
 ### 2. With the authorized dataset
 

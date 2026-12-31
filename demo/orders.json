@@ -1,0 +1,11 @@
+{
+  "customers": {
+    "C1": {"customer_first_name": "Pip", "delivery_pincode": "0042"},
+    "C2": {"customer_first_name": "Rue", "delivery_pincode": "7310"}
+  },
+  "products": {"P1": "Cloudberry mug", "P2": "Moonleaf notebook"},
+  "orders": {
+    "90000001": {"customer_id": "C1", "product_id": "P1", "status": "shipped"},
+    "90000002": {"customer_id": "C2", "product_id": "P2", "status": "processing"}
+  }
+}

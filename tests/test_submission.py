@@ -17,6 +17,8 @@ class SubmissionChecks(unittest.TestCase):
 
     def test_real_ticket_tool_storage_isolated_and_durable(self):
         config=Config.load()
+        if not config.dataset.exists():
+            self.skipTest('External dataset absent. Set DATASET_DIR for ticket storage tests.')
         original=config.dataset/'tools/tickets_created.csv'
         before=original.read_bytes()
         with tempfile.TemporaryDirectory() as temp:

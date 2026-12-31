@@ -38,9 +38,57 @@ class FixtureRetrieval:
         return []
 
 
+class PublicChecks(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.config = Config(Path(self.temp.name))
+
+
+    def test_schema_scoring_alternatives_native_dates(self):
+        result = {'reply': 'Instant within two hours; २७ अक्टूबर २०२६.', 'decision': 'answer', 'sources': [], 'tool_events': []}
+        gold = {'expected_decision': 'answer', 'must_include': 'instant / turant ; 2026-10-27', 'must_not_include': '7 days'}
+        checks = score(gold, result)
+        self.assertTrue(checks['include_proxy'])
+        self.assertTrue(checks['exclude_proxy'])
+        self.assertEqual(normalize('27 October 2026'), '2026-10-27')
+
+    def test_archive_traversal_rejected(self):
+        archive = Path(self.temp.name) / 'bad.zip'
+        with zipfile.ZipFile(archive, 'w') as z:
+            z.writestr('../outside.txt', 'bad')
+        with self.assertRaises(ValueError):
+            extract(archive, Path(self.temp.name) / 'destination')
+
+    def test_retry_bound_and_budget(self):
+        client = Gemini.__new__(Gemini)
+        client.config, client.requests, client.max_requests, client.last_request = self.config, 0, 2, 0
+        self.config.interval = 0
+        class QuotaError(Exception):
+            code = 429
+        with patch('src.llm.time.sleep'):
+            with self.assertRaises(BudgetExceeded):
+                client._call(lambda: (_ for _ in ()).throw(QuotaError()))
+        self.assertEqual(client.requests, 2)
+        self.assertEqual(retry_delay({'retry-after': '7'}, 1), 7)
+
+    def test_leading_zero_proof_scoring(self):
+        event = {'name': 'lookup_order', 'arguments': {'order_id': '12345678', 'verification_value': '[REDACTED]'},
+                 '_proof_digest': hashlib.sha256(b'0088').hexdigest()}
+        self.assertTrue(tool_score('lookup_order(order_id=12345678, verification_value=0088)', [event])['match'])
+        self.assertNotIn('_proof_digest', json.dumps(clean_result({'tool_events': [event]})))
+
+    def test_spoken_and_native_identifier_normalization(self):
+        self.assertIn('12345678', digits('order one two three four five six seven eight'))
+        self.assertEqual(digits('१२३४५६७८'), '12345678')
+        self.assertIn('0088', digits('last four: zero zero eight eight'))
+
+
 class Offline(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(dir=ROOT / 'scratch')
+        if not DATA.exists():
+            self.skipTest('External dataset absent. Set DATASET_DIR to run the integration suite.')
+        self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.tools = ToolAdapter(DATA, Path(self.temp.name) / 'journal.json')
         # Actual supplied create_ticket writes to a temporary location in tests.
@@ -164,33 +212,6 @@ class Offline(unittest.TestCase):
         self.config.embedding_revision = 'different'
         self.assertNotEqual(a, Index(self.config).fingerprint)
 
-    def test_schema_scoring_alternatives_native_dates(self):
-        result = {'reply': 'Instant within two hours; २७ अक्टूबर २०२६.', 'decision': 'answer', 'sources': [], 'tool_events': []}
-        gold = {'expected_decision': 'answer', 'must_include': 'instant / turant ; 2026-10-27', 'must_not_include': '7 days'}
-        checks = score(gold, result)
-        self.assertTrue(checks['include_proxy'])
-        self.assertTrue(checks['exclude_proxy'])
-        self.assertEqual(normalize('27 October 2026'), '2026-10-27')
-
-    def test_archive_traversal_rejected(self):
-        archive = Path(self.temp.name) / 'bad.zip'
-        with zipfile.ZipFile(archive, 'w') as z:
-            z.writestr('../outside.txt', 'bad')
-        with self.assertRaises(ValueError):
-            extract(archive, Path(self.temp.name) / 'destination')
-
-    def test_retry_bound_and_budget(self):
-        client = Gemini.__new__(Gemini)
-        client.config, client.requests, client.max_requests, client.last_request = self.config, 0, 2, 0
-        self.config.interval = 0
-        class QuotaError(Exception):
-            code = 429
-        with patch('src.llm.time.sleep'):
-            with self.assertRaises(BudgetExceeded):
-                client._call(lambda: (_ for _ in ()).throw(QuotaError()))
-        self.assertEqual(client.requests, 2)
-        self.assertEqual(retry_delay({'retry-after': '7'}, 1), 7)
-
     def test_rag_without_valid_evidence_fails_closed(self):
         self.llm.reply.update(reply='The CEO birthday is tomorrow.', decision='answer', evidence=['invented'])
         agent = Agent(self.config, self.llm, 'rag', FixtureRetrieval(), self.tools)
@@ -227,17 +248,6 @@ class Offline(unittest.TestCase):
         self.agent.respond('Explain the general return policy', 's')
         self.assertTrue(self.llm.payloads)
         self.assertIsNone(self.llm.payloads[-1]['state']['verified_order'])
-
-    def test_leading_zero_proof_scoring(self):
-        event = {'name': 'lookup_order', 'arguments': {'order_id': '12345678', 'verification_value': '[REDACTED]'},
-                 '_proof_digest': hashlib.sha256(b'0088').hexdigest()}
-        self.assertTrue(tool_score('lookup_order(order_id=12345678, verification_value=0088)', [event])['match'])
-        self.assertNotIn('_proof_digest', json.dumps(clean_result({'tool_events': [event]})))
-
-    def test_spoken_and_native_identifier_normalization(self):
-        self.assertIn('12345678', digits('order one two three four five six seven eight'))
-        self.assertEqual(digits('१२३४५६७८'), '12345678')
-        self.assertIn('0088', digits('last four: zero zero eight eight'))
 
     def test_model_cannot_fabricate_ticket_confirmation(self):
         self.llm.reply.update(reply='Ticket TKTfake was created.', decision='answer')
