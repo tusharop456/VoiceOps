@@ -10,7 +10,7 @@ from src.config import Config, ROOT
 def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
-    parser = argparse.ArgumentParser(description='VoiceOps Stage A text agent. Live APIs only; no canned fallback.')
+    parser = argparse.ArgumentParser(description='VoiceOps support agent. Use demo for an offline order lookup.')
     sub = parser.add_subparsers(dest='command', required=True)
     for command in ('speech-smoke', 'voice', 'batch', 'ui', 'retry-tts'):
         speech = sub.add_parser(command)
@@ -21,6 +21,9 @@ def main():
         speech.add_argument('--language', choices=['en-IN', 'hi-IN', 'hi-en'])
         speech.add_argument('--port', type=int, default=8770)
         speech.add_argument('--max-requests', type=int, default=20)
+    demo = sub.add_parser('demo', help='Offline synthetic lookup only (no API or benchmark)')
+    demo.add_argument('--order', default='90000001')
+    demo.add_argument('--proof', help='Fictional demo proof only')
     sub.add_parser('doctor')
     sub.add_parser('extract')
     sub.add_parser('validate')
@@ -45,13 +48,25 @@ def main():
     compare.add_argument('baseline')
     compare.add_argument('rag')
     args = parser.parse_args()
+    if args.command == 'demo':
+        from src.tool_adapter import ToolAdapter
+        result = ToolAdapter(ROOT / 'demo').lookup(args.order, args.proof)
+        print(json.dumps({'synthetic': True, **result}))
+        return 0
     config = Config.load()
+    if args.command in ('index', 'evaluate-retrieval', 'chat', 'evaluate', 'voice', 'batch', 'ui', 'speech-smoke'):
+        if not (config.dataset / 'tools/tools.py').is_file():
+            parser.error('External dataset missing or incomplete. Check DATASET_DIR or run python run.py demo.')
+
     if args.command in ('speech-smoke', 'voice', 'batch', 'ui', 'retry-tts'):
         from src.voice_cli import run
         return run(args, config)
     from src.dataset import extract, validate
     if args.command == 'extract':
-        extract(ROOT / 'Capstone_Project_Dataset_FTTT_2026.zip', ROOT / 'data')
+        archive = ROOT / 'Capstone_Project_Dataset_FTTT_2026.zip'
+        if not archive.is_file():
+            parser.error(f'Missing external {archive.name}. For a public example run python run.py demo.')
+        extract(archive, ROOT / 'data')
         return
     if args.command in ('validate', 'doctor'):
         validate(config.dataset)
