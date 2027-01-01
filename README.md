@@ -4,9 +4,56 @@ A voice and text support prototype for the fictional retailer ZentroMart. A cust
 
 [43-second recording](demo.mp4) · [Download MP4](https://raw.githubusercontent.com/tusharop456/VoiceOps/9958bff18627af2e298ab7e271437f718d877290/demo.mp4) · [Evaluation review](docs/FINAL_RESULTS_REVIEW.md) · [Project report](report.pdf)
 
+[![Historical VoiceOps conversation with refund guidance, audio playback and a declined midnight delivery guarantee](docs/assets/frame-37.webp)](demo.mp4)
+
+**[Watch the original connected demo](demo.mp4)** · [Offline order verification (24 seconds)](docs/assets/walkthrough.mp4) · [Animated preview](docs/assets/preview.gif)
+
+The historical recording shows how a follow-up changes the refund explanation. The separate offline example runs the public fixture through the order adapter. Missing and incorrect proofs produce the same denial. A correct proof returns the product and shipping status without customer identifiers.
+
+<details>
+<summary>Recording frames and offline CLI results</summary>
+
+**Original recording** · Cropped frames from [demo.mp4](demo.mp4) at 2 and 12 seconds.
+
+![Audio input and refund question](docs/assets/frame-2.webp)
+![Wallet follow-up and response playback](docs/assets/frame-12.webp)
+
+**Offline documentation demo** · An external script formatted JSON from `python -S run.py demo` using fictional orders. No provider or benchmark ran.
+
+![Missing proof](docs/assets/missing.png)
+![Incorrect proof](docs/assets/incorrect.png)
+![Filtered order result](docs/assets/verified.png)
+
+</details>
+
+### Connected application
+
+```mermaid
+flowchart TD
+  A[Audio] --> B[Gnani speech recognition]
+  B --> C[Local session controller]
+  T[Text] --> C
+  C --> D[Order verification and field filtering]
+  C --> E[Policy calculations]
+  C -->|RAG only| F[Local retrieval]
+  D --> G[Prepared context]
+  E --> G
+  F --> G
+  G --> H[Gemini generation]
+  H --> I[Local response checks]
+  I -->|Authorized action| J[Ticket tool and journal]
+  J --> K[Reply]
+  I --> K
+  K -->|Voice turn| L[Gnani speech synthesis]
+```
+
+The offline fixture exercises the order lookup and filtering path only. Gemini and Gnani are external services.
+
 ## What changed with retrieval?
 
 The revised evaluation compares two configurations on the same 52 practice questions. Both had tool access. The retrieval-augmented generation (RAG) path adds local document retrieval and supporting policy context.
+
+![Accepted decision labels on 52 practice questions. Baseline 14 of 52 and RAG 48 of 52.](docs/assets/evaluation.png)
 
 | Single-question result | [Baseline](sample_outputs/benchmarks/revised_final/baseline/summary.json) | [RAG](sample_outputs/benchmarks/revised_final/rag/summary.json) |
 | --- | ---: | ---: |
