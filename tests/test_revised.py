@@ -29,8 +29,6 @@ class RevisedBehavior(unittest.TestCase):
         facts={'requested_refund_deadline':result}
         self.assertTrue(answer_errors({'decision':'answer','reply':'UPI takes 1 to 3 days'},[],'refund timing',None,facts))
         self.assertFalse(answer_errors({'decision':'answer','reply':'2026-10-20 to 2026-10-22'},[],'refund timing',None,facts))
-    def test_neighbour_delivery_is_not_missing_parcel_policy(self):
-        self.assertTrue(answer_errors({'reply':'We can leave it with your neighbour.'},[],"What if I am not at home?",None,{}))
     def test_baseline_and_rag_share_precomputed_tools(self):
         for mode in ('baseline','rag'):
             llm=FixtureLLM({'reply':'2026-10-22','decision':'answer','evidence':['calculator:policy']})
@@ -47,9 +45,6 @@ class RevisedBehavior(unittest.TestCase):
     def test_public_sku_damage_can_require_review_before_order_lookup(self):
         reasons=self.f.agent.policy.escalation_reasons('SKU ELE-0022 laptop has a crack')
         self.assertIn('high_value_damage',reasons)
-    def test_shared_year_human_date_range(self):
-        from src.dates import dates_in
-        self.assertEqual(dates_in('13 अक्टूबर से 15 अक्टूबर 2026'),{'2026-10-13','2026-10-15'})
     def test_absence_of_policy_is_not_negative_availability(self):
         llm=FixtureLLM({'reply':'We do not offer the requested benefit.','decision':'answer',
             'evidence':[],'answer_supported_by_context':False})
@@ -57,6 +52,16 @@ class RevisedBehavior(unittest.TestCase):
         self.assertNotIn('do not offer',r['reply'])
         self.assertEqual(r['supporting_evidence'],[])
         self.assertEqual(r['tool_events'],[])
+
+
+class ResponseChecks(unittest.TestCase):
+    def test_neighbour_delivery_is_not_missing_parcel_policy(self):
+        self.assertTrue(answer_errors({'reply':'We can leave it with your neighbour.'},[],"What if I am not at home?",None,{}))
+
+    def test_shared_year_human_date_range(self):
+        from src.dates import dates_in
+        self.assertEqual(dates_in('13 अक्टूबर से 15 अक्टूबर 2026'),{'2026-10-13','2026-10-15'})
+
     def test_citation_schema_has_only_actual_context_ids(self):
         from src.llm import agent_schema
         schema=agent_schema({'mode':'rag','sources':[{'section_id':'REF-2'}]})

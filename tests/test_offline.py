@@ -44,6 +44,13 @@ class PublicChecks(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.config = Config(Path(self.temp.name))
 
+    def test_embedding_config_invalidates_cache(self):
+        catalog = self.config.dataset / 'data'
+        catalog.mkdir()
+        (catalog / 'products.csv').write_text('sku,name\nDEMO1,Example mug\n', encoding='utf-8')
+        a = Index(self.config).fingerprint
+        self.config.embedding_revision = 'different'
+        self.assertNotEqual(a, Index(self.config).fingerprint)
 
     def test_schema_scoring_alternatives_native_dates(self):
         result = {'reply': 'Instant within two hours; २७ अक्टूबर २०२६.', 'decision': 'answer', 'sources': [], 'tool_events': []}
@@ -206,11 +213,6 @@ class Offline(unittest.TestCase):
         for c in chunks:
             self.assertTrue({'section_id', 'doc_id', 'version', 'status', 'effective_from', 'authority', 'filename'} <= c.keys())
             self.assertNotIn('practice', c['filename'])
-
-    def test_embedding_config_invalidates_cache(self):
-        a = Index(self.config).fingerprint
-        self.config.embedding_revision = 'different'
-        self.assertNotEqual(a, Index(self.config).fingerprint)
 
     def test_rag_without_valid_evidence_fails_closed(self):
         self.llm.reply.update(reply='The CEO birthday is tomorrow.', decision='answer', evidence=['invented'])

@@ -76,8 +76,8 @@ class DamageRegression(unittest.TestCase):
         second = self.agent.respond('Separately, my Kestrel Smartphone arrived broken.', 'reg', '4')
         self.assertNotEqual(first['tool_events'][0]['ticket_id'], second['tool_events'][0]['ticket_id'])
 
+
+class CallbackLanguage(unittest.TestCase):
     def test_callback_guard_respects_language(self):
         self.assertNotIn('will call', Agent._safe_reply('A senior will call you in one hour.'))
         self.assertIn('Main policy', Agent._safe_reply('A senior will call you tomorrow.', 'hi-en'))
-
-
